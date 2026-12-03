@@ -1,9 +1,11 @@
 //! Progress spinner output.
 
 use std::collections::HashMap;
+use std::sync::OnceLock;
 use std::time::Duration;
 
 use async_trait::async_trait;
+use clap::ValueEnum;
 use indicatif::{MultiProgress, ProgressBar, ProgressStyle};
 
 use super::{
@@ -11,6 +13,27 @@ use super::{
 };
 use crate::error::ColmenaResult;
 use crate::job::JobId;
+
+/// Characters the spinner is drawn with.
+#[derive(Debug, Default, Clone, Copy, ValueEnum)]
+pub enum SpinnerStyle {
+    /// ASCII characters only
+    Ascii,
+
+    /// Braille patterns and check marks
+    #[default]
+    Unicode,
+
+    /// Emoji clock faces
+    Emoji,
+}
+
+static STYLE: OnceLock<SpinnerStyle> = OnceLock::new();
+
+/// Sets the style of every spinner in this process.
+pub fn set_style(style: SpinnerStyle) {
+    STYLE.set(style).expect("The spinner style is set once");
+}
 
 /// Progress spinner output.
 pub struct SpinnerOutput {
@@ -182,21 +205,23 @@ impl ProgressOutput for SpinnerOutput {
 }
 
 fn get_spinner_style(label_width: usize, style: LineStyle) -> ProgressStyle {
-    let template = format!(
-        "{{prefix:>{}.bold.dim}} {{spinner}} {{elapsed}} {{wide_msg}}",
-        label_width
-    );
+    let (success, failure) = match STYLE.get().copied().unwrap_or_default() {
+        SpinnerStyle::Ascii => (r"|/-\o", "xx"),
+        SpinnerStyle::Unicode => ("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏✓", "✗✗"),
+        SpinnerStyle::Emoji => ("🕛🕐🕑🕒🕓🕔🕕🕖🕗🕘🕙🕚✅", "❌❌"),
+    };
 
-    match style {
-        LineStyle::Normal | LineStyle::Success | LineStyle::SuccessNoop => {
-            ProgressStyle::default_spinner()
-                .tick_chars("🕛🕐🕑🕒🕓🕔🕕🕖🕗🕘🕙🕚✅")
-                .template(&template)
-                .unwrap()
-        }
-        LineStyle::Failure => ProgressStyle::default_spinner()
-            .tick_chars("❌❌")
-            .template(&template)
-            .unwrap(),
-    }
+    let (tick_chars, color) = match style {
+        LineStyle::Normal => (success, ""),
+        LineStyle::Success | LineStyle::SuccessNoop => (success, ":.bold.green"),
+        LineStyle::Failure => (failure, ":.bold.red"),
+    };
+
+    let template =
+        format!("{{prefix:>{label_width}.bold.dim}} {{spinner{color}}} {{elapsed}} {{wide_msg}}");
+
+    ProgressStyle::default_spinner()
+        .tick_chars(tick_chars)
+        .template(&template)
+        .unwrap()
 }
