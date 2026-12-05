@@ -4,24 +4,18 @@ on:
   push:
 jobs:
   tests:
-    strategy:
-      matrix:
-        os:
-          - label: Linux
-            image: ubuntu-latest
-
-    name: ${{ matrix.os.label }}
-    runs-on: ${{ matrix.os.image }}
+    name: Linux
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+        uses: nixos/nix-installer-action@v1.1.0
 
       - name: Enable Binary Cache
-        uses: cachix/cachix-action@v16
+        uses: cachix/cachix-action@v18.0.0
         with:
           name: colmena
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
