@@ -75,7 +75,7 @@ This will be the last release with `x86_64-darwin` support, 0.6.0 will be tagged
 - Post-activation keys are now uploaded after the reboot if `--reboot` is specified ([#113](https://github.com/nix-community/colmena/issues/113)).
 - Flake-enabled deployments now use the new SSH store protocol (`ssh-ng://`).
 
-## [Release 0.3.2](https://github.com/nix-community/colmena/releases/tag/v0.3.1) (2022/09/29)
+## [Release 0.3.2](https://github.com/nix-community/colmena/releases/tag/v0.3.2) (2022/09/29)
 
 - Fixed: [Key services](https://colmena.cli.rs/0.3/features/keys.html#key-services) were using the deprecated `inotifyTools` alias removed from `nixos-unstable` ([NixOS/nixpkgs#192681](https://github.com/NixOS/nixpkgs/pull/192681)).
 
