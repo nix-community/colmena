@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-deb98730.js";
+            window.path_to_searchindex_js = "searchindex-fc04f720.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-443ab3a5.js"></script>
@@ -180,29 +180,29 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+                        <!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>Colmena</strong> is a simple, stateless <a href="https://nixos.org">NixOS</a> deployment tool modeled after <a href="https://github.com/NixOS/nixops">NixOps</a> and <a href="https://github.com/DBCDK/morph">morph</a>, written in Rust.
 It’s a thin wrapper over Nix commands like <code>nix-instantiate</code> and <code>nix-copy-closure</code>, and supports parallel deployment.</p>
 <p>Interested? Get started <a href="./tutorial/index.html">here</a>!</p>
 <pre>
 <div class="hljs">$ <b>colmena apply --on @tag-a</b>
-[INFO ] Enumerating nodes...
-[INFO ] Selected 7 out of 45 hosts.
-  (...) ✅ 0s Build successful
-  <b>sigma</b> 🕗 7s copying path '/nix/store/h6qpk8rwm3dh3zsl1wlj1jharzf8aw9f-unit-haigha-agent.service' to 'ssh://root@sigma.redacted'...
-  <b>theta</b> ✅ 7s Activation successful
-  <b>gamma</b> 🕘 8s Starting...
-  <b>alpha</b> ✅ 1s Activation successful
-<b>epsilon</b> 🕗 7s copying path '/nix/store/fhh4rfixny8b21l6jqzk7nqwxva5k20h-nixos-system-epsilon-20.09pre-git' to 'ssh://root@epsilon.redacted'...
-   <b>beta</b> 🕗 7s removing obsolete file /boot/kernels/z28ayg10kpnlrz0s2qrb9pzv82lc20s2-initrd-linux-5.4.89-initrd
-  <b>kappa</b> ✅ 2s Activation successful
+ INFO Enumerating nodes...
+ INFO Selected 7 out of 45 hosts.
+  <b>(...)</b> ✓ 0s Evaluated alpha, beta, and 5 other nodes
+  <b>sigma</b> ⠼ 7s copying path '/nix/store/h6qpk8rwm3dh3zsl1wlj1jharzf8aw9f-unit-haigha-agent.service' to 'ssh://root@sigma.redacted'...
+  <b>theta</b> ✓ 7s Activation successful
+  <b>gamma</b> ⠴ 8s Activating system profile
+  <b>alpha</b> ✓ 1s Activation successful
+<b>epsilon</b> ⠼ 7s copying path '/nix/store/fhh4rfixny8b21l6jqzk7nqwxva5k20h-nixos-system-epsilon-20.09pre-git' to 'ssh://root@epsilon.redacted'...
+   <b>beta</b> ⠼ 7s removing obsolete file /boot/kernels/z28ayg10kpnlrz0s2qrb9pzv82lc20s2-initrd-linux-5.4.89-initrd
+  <b>kappa</b> ✓ 2s Activation successful
 </div>
 </pre>
 
 <!-- UNSTABLE_BEGIN -->
 <p>You are currently reading <strong>the unstable version</strong> of the Colmena Manual, built against the tip of <a href="https://github.com/nix-community/colmena">the development branch</a>.
-Features described here will eventually become a part of <strong>version 0.6</strong>.</p>
+Features described here will eventually become a part of <strong>version 0.7</strong>.</p>
 <!-- UNSTABLE_END -->
 <h2 id="links"><a class="header" href="#links">Links</a></h2>
 <ul>

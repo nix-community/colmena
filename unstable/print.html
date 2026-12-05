@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-deb98730.js";
+            window.path_to_searchindex_js = "searchindex-fc04f720.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-443ab3a5.js"></script>
@@ -178,29 +178,29 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+                        <!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>Colmena</strong> is a simple, stateless <a href="https://nixos.org">NixOS</a> deployment tool modeled after <a href="https://github.com/NixOS/nixops">NixOps</a> and <a href="https://github.com/DBCDK/morph">morph</a>, written in Rust.
 It’s a thin wrapper over Nix commands like <code>nix-instantiate</code> and <code>nix-copy-closure</code>, and supports parallel deployment.</p>
 <p>Interested? Get started <a href="#tutorial">here</a>!</p>
 <pre>
 <div class="hljs">$ <b>colmena apply --on @tag-a</b>
-[INFO ] Enumerating nodes...
-[INFO ] Selected 7 out of 45 hosts.
-  (...) ✅ 0s Build successful
-  <b>sigma</b> 🕗 7s copying path '/nix/store/h6qpk8rwm3dh3zsl1wlj1jharzf8aw9f-unit-haigha-agent.service' to 'ssh://root@sigma.redacted'...
-  <b>theta</b> ✅ 7s Activation successful
-  <b>gamma</b> 🕘 8s Starting...
-  <b>alpha</b> ✅ 1s Activation successful
-<b>epsilon</b> 🕗 7s copying path '/nix/store/fhh4rfixny8b21l6jqzk7nqwxva5k20h-nixos-system-epsilon-20.09pre-git' to 'ssh://root@epsilon.redacted'...
-   <b>beta</b> 🕗 7s removing obsolete file /boot/kernels/z28ayg10kpnlrz0s2qrb9pzv82lc20s2-initrd-linux-5.4.89-initrd
-  <b>kappa</b> ✅ 2s Activation successful
+ INFO Enumerating nodes...
+ INFO Selected 7 out of 45 hosts.
+  <b>(...)</b> ✓ 0s Evaluated alpha, beta, and 5 other nodes
+  <b>sigma</b> ⠼ 7s copying path '/nix/store/h6qpk8rwm3dh3zsl1wlj1jharzf8aw9f-unit-haigha-agent.service' to 'ssh://root@sigma.redacted'...
+  <b>theta</b> ✓ 7s Activation successful
+  <b>gamma</b> ⠴ 8s Activating system profile
+  <b>alpha</b> ✓ 1s Activation successful
+<b>epsilon</b> ⠼ 7s copying path '/nix/store/fhh4rfixny8b21l6jqzk7nqwxva5k20h-nixos-system-epsilon-20.09pre-git' to 'ssh://root@epsilon.redacted'...
+   <b>beta</b> ⠼ 7s removing obsolete file /boot/kernels/z28ayg10kpnlrz0s2qrb9pzv82lc20s2-initrd-linux-5.4.89-initrd
+  <b>kappa</b> ✓ 2s Activation successful
 </div>
 </pre>
 
 <!-- UNSTABLE_BEGIN -->
 <p>You are currently reading <strong>the unstable version</strong> of the Colmena Manual, built against the tip of <a href="https://github.com/nix-community/colmena">the development branch</a>.
-Features described here will eventually become a part of <strong>version 0.6</strong>.</p>
+Features described here will eventually become a part of <strong>version 0.7</strong>.</p>
 <!-- UNSTABLE_END -->
 <h2 id="links"><a class="header" href="#links">Links</a></h2>
 <ul>
@@ -208,7 +208,7 @@ Features described here will eventually become a part of <strong>version 0.6</st
 <li><a href="#deployment-options">Deployment Options Reference</a></li>
 <li><a href="https://matrix.to/#/#colmena:nixos.org">Matrix Chat (#colmena:nixos.org)</a></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="tutorial"><a class="header" href="#tutorial">Tutorial</a></h1>
 <h2 id="installation"><a class="header" href="#installation">Installation</a></h2>
 <!-- UNSTABLE_BEGIN -->
@@ -321,7 +321,7 @@ This binary cache contains unstable versions of Colmena built by <a href="https:
 <li>Head to the <a href="#features">Features</a> section to see what else Colmena can do.</li>
 <li>Read more about options available in Colmena in the <a href="#reference">Reference</a> section.</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="usage-with-flakes"><a class="header" href="#usage-with-flakes">Usage with Flakes</a></h1>
 <h2 id="installation-1"><a class="header" href="#installation-1">Installation</a></h2>
 <!-- UNSTABLE_BEGIN -->
@@ -338,15 +338,11 @@ This binary cache contains unstable versions of Colmena built by <a href="https:
 This binary cache contains unstable versions of Colmena built by <a href="https://github.com/nix-community/colmena/actions">GitHub Actions</a>.</p>
 <!-- UNSTABLE_END -->
 <h2 id="basic-configuration-1"><a class="header" href="#basic-configuration-1">Basic Configuration</a></h2>
-<p>Colmena reads the <code>colmenaHive</code> output in your Flake, generated with <code>colmena.lib.makeHive</code>.</p>
-<p>Here is a short example:</p>
+<p>To use with Nix Flakes, create <code>outputs.colmenaHive</code> in your <code>flake.nix</code> and invoke with the <code>pkgs.colmena.makeHive</code> helper function:</p>
 <pre><code class="language-nix">{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    colmena.url = "github:nix-community/colmena";
-  };
-  outputs = { nixpkgs, colmena, ... }: {
-    colmenaHive = colmena.lib.makeHive {
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  outputs = { self, nixpkgs, ... }: {
+    colmenaHive = nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive {
       meta = {
         nixpkgs = import nixpkgs {
           system = "x86_64-linux";
@@ -368,6 +364,27 @@ This binary cache contains unstable versions of Colmena built by <a href="https:
         time.timeZone = "America/Los_Angeles";
       };
     };
+
+    # Hive nodes can be re-exposed as NixOS configurations
+    nixosConfigurations = nixpkgs.lib.filterAttrs (_: v: v.class == "nixos") self.colmenaHive.nodes;
+  };
+}
+</code></pre>
+<p>The <code>nixosConfigurations</code> output exposes the hive’s NixOS nodes as regular NixOS configurations in case <code>nixos-rebuild --flake</code> is needed (or another deployment system reads from <code>outputs.nixosConfigurations</code>).</p>
+<p>The helper function <code>pkgs.colmena.makeHive</code> is only used for evaluation, i.e. it doesn’t matter which system’s package set it’s invoked from.
+Each node’s system comes from <code>meta.nixpkgs</code> or <code>meta.nodeNixpkgs</code>, therefore <code>nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive</code> will also works for <code>aarch64-linux</code> nodes or any other platforms.</p>
+<p>Note that <code>pkgs.colmena.makeHive</code> imports the Nix code required for evaluation from the Colmena source pinned in the nixpkgs package definition, thus <a href="https://nix.dev/manual/nix/latest/language/import-from-derivation">import from derivation (IFD)</a> is required.
+Nix allows IFD unless <code>allow-import-from-derivation</code> is set to <code>false</code> manually.</p>
+<p>If you want to follow the latest development, add Colmena to flake <code>inputs</code> and use <code>colmena.lib.makeHive</code> instead:</p>
+<pre><code class="language-nix">{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    colmena.url = "github:nix-community/colmena";
+  };
+  outputs = { nixpkgs, colmena, ... }: {
+    colmenaHive = colmena.lib.makeHive {
+      # Same as above
+    };
   };
 }
 </code></pre>
@@ -379,36 +396,12 @@ You can also check out the example in <a href="#tutorial">the main tutorial</a> 
 <p>To build and deploy to all nodes:</p>
 <pre><code class="language-bash">colmena apply
 </code></pre>
-<h2 id="migrating-to-direct-flake-evaluation"><a class="header" href="#migrating-to-direct-flake-evaluation">Migrating to Direct Flake Evaluation</a></h2>
-<blockquote>
-<p>error: flake ‘git+file:///path/to/flake’ does not provide attribute ‘packages.x86_64-linux.colmenaHive’, ‘legacyPackages.x86_64-linux.colmenaHive’ or ‘colmenaHive’</p>
-</blockquote>
-<p>Colmena now uses <code>nix eval</code> to evaluate flakes.
-Your flake needs to depend on Colmena itself as an input and expose a new output called <code>colmenaHive</code>:</p>
-<pre><code class="language-diff"> {
-   inputs = {
-+    # ADDED: Colmena input
-+    colmena.url = "github:nix-community/colmena";
-
-     # ... Rest of configuration ...
-   };
-   outputs = { self, colmena, ... }: {
-+    # ADDED: New colmenaHive output
-+    colmenaHive = colmena.lib.makeHive self.outputs.colmena;
-
-     # Your existing colmena output
-     colmena = {
-       # ... Rest of configuration ...
-     };
-   };
- }
-</code></pre>
 <h2 id="next-steps-1"><a class="header" href="#next-steps-1">Next Steps</a></h2>
 <ul>
 <li>Head to the <a href="#features">Features</a> section to see what else Colmena can do.</li>
 <li>Read more about options available in Colmena in the <a href="#reference">Reference</a> section.</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="migrating-from-nixopsmorph"><a class="header" href="#migrating-from-nixopsmorph">Migrating from NixOps/morph</a></h1>
 <p>Colmena should work with existing NixOps and morph configurations with minimal modification.
 That said, there are a few things to look out for:</p>
@@ -438,7 +431,7 @@ The options accepts one of the following:</p>
 </ul>
 </li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="features"><a class="header" href="#features">Features</a></h1>
 <p>This section introduces the main features in Colmena:</p>
 <ul>
@@ -449,7 +442,7 @@ The options accepts one of the following:</p>
 <li><strong><a href="#parallelism">Parallelism</a></strong> - Controlling how Colmena parallelizes the deployment process</li>
 <li><strong><a href="#remote-builds">Remote Builds</a></strong> - Building system profiles on remote machines</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="node-tagging"><a class="header" href="#node-tagging">Node Tagging</a></h1>
 <p>With node tags, you can quickly select a subset of nodes for deployment.
 You can specify tags using the <code>deployment.tags</code> option:</p>
@@ -475,7 +468,7 @@ To select all nodes with a tag beginning with <code>infra-</code>:</p>
 <pre><code class="language-console">$ colmena apply --on '@infra-*'
 </code></pre>
 <p><em>(Note the quotes around the argument)</em></p>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="local-deployment"><a class="header" href="#local-deployment">Local Deployment</a></h1>
 <p>For some machines, you may still want to stick with the manual <code>nixos-rebuild</code>-type of workflow.
 Colmena allows you to build and activate configurations on the host running Colmena itself, provided that:</p>
@@ -523,7 +516,7 @@ You may also find it helpful to set <code>deployment.targetHost</code> to <code>
 }
 </code></pre>
 <p>On <code>laptop</code>, run <code>colmena apply-local --sudo</code> to activate the configuration.</p>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="secrets"><a class="header" href="#secrets">Secrets</a></h1>
 <p>Colmena allows you to upload secret files that will not be stored in the Nix store to nodes.
 It implements a subset of the <code>deployment.keys</code> options supported by NixOps.</p>
@@ -562,7 +555,7 @@ systemd service running as a non-root user, you will likely need to add:</p>
 <p>If you are using flakes, Nix will copy the entire flake (everything tracked by git) into the Nix store during evaluation.
 This means that all files as checked out by git are world-readable, including the ones managed by filter-based encryption tools like <code>git-crypt</code>.
 To use <code>deployment.keys.&lt;name&gt;.keyFile</code> with flakes without having the secrets copied to the Nix store, a quoted absolute path can be used.</p>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="ad-hoc-evaluation"><a class="header" href="#ad-hoc-evaluation">Ad Hoc Evaluation</a></h1>
 <p>Sometimes you may want to extract values from your Hive configuration for consumption in another program (e.g., <a href="https://github.com/octodns/octodns">OctoDNS</a>).
 To do that, create a <code>.nix</code> file with a lambda:</p>
@@ -593,7 +586,7 @@ Added 3 variables.
 nix-repl&gt; nodes.alpha.config.deployment.targetHost
 "fd12:3456::1"
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="parallelism"><a class="header" href="#parallelism">Parallelism</a></h1>
 <p>Colmena is built from the ground up to support parallel deployments.
 Evaluation, build, and deployment of node configurations can happen at the same time.</p>
@@ -608,7 +601,7 @@ This flag allows you to set the limit to a predetermined value.</p>
 <p>By default, Colmena evaluates nodes in batches according to available RAM using Nix’s built-in single-threaded evaluator.
 Experimental support is available for using <a href="https://github.com/nix-community/nix-eval-jobs">nix-eval-jobs</a> as the evaluator.</p>
 <p>When nix-eval-jobs is enabled via <code>--evaluator streaming</code>, evaluation is parallelized with deployment processes kicked off as individual nodes finish evaluating.</p>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="remote-builds"><a class="header" href="#remote-builds">Remote Builds</a></h1>
 <p>If the host running Colmena is not powerful enough, consider offloading the actual builds to remote machines.
 Colmena supports two ways to achieve this:</p>
@@ -623,13 +616,13 @@ If you have custom packages used on multiple nodes, the work required to build t
 <p>When <a href="https://nixos.org/manual/nix/unstable/advanced-topics/distributed-builds.html">distributed build</a> is enabled, Nix will transparently forward builds to the configured builders.
 After the builds are done, Nix will copy the results back to the local machine.</p>
 <p>Builders can either be configured globally or in your configuration with <a href="#machinesFile"><code>meta.machinesFile</code></a>.</p>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="examples"><a class="header" href="#examples">Examples</a></h1>
 <p>This section contains examples of setups people commonly use:</p>
 <ul>
 <li><strong><a href="#multi-architecture-deployments">Multi-Architecture Deployments</a></strong> - Deploying to hosts running a foreign architecture</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="multi-architecture-deployments"><a class="header" href="#multi-architecture-deployments">Multi-Architecture Deployments</a></h1>
 <p>You can deploy to hosts running different architectures with a single configuration.
 There are two ways to achieve this:</p>
@@ -662,7 +655,7 @@ You can then deploy to the <code>rpi</code> node with <code>colmena apply --on r
 <h2 id="building-remotely"><a class="header" href="#building-remotely">Building Remotely</a></h2>
 <p>If the remote nodes are powerful enough, you may also execute builds on them directly.
 See <a href="#remote-builds">Remote Builds</a> for more details.</p>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="reference"><a class="header" href="#reference">Reference</a></h1>
 <!-- UNSTABLE_BEGIN -->
 <p>You are currently reading <strong>the unstable version</strong> of the Colmena Manual, built against the tip of <a href="https://github.com/nix-community/colmena">the development branch</a>.</p>
@@ -673,7 +666,7 @@ See <a href="#remote-builds">Remote Builds</a> for more details.</p>
 <li><strong><a href="#meta-options">Meta Options</a></strong></li>
 <li><strong><a href="#command-line-options">Command Line Arguments</a></strong></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="deployment-options"><a class="header" href="#deployment-options">Deployment Options</a></h1>
 <!-- UNSTABLE_BEGIN -->
 <p>You are currently reading <strong>the unstable version</strong> of the Colmena Manual, built against the tip of <a href="https://github.com/nix-community/colmena">the development branch</a>.</p>
@@ -869,7 +862,7 @@ null or string</p>
 <p><em>Default:</em></p>
 <pre><code class="language-nix">"root"
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="meta-options"><a class="header" href="#meta-options">Meta Options</a></h1>
 <!-- UNSTABLE_BEGIN -->
 <p>You are currently reading <strong>the unstable version</strong> of the Colmena Manual, built against the tip of <a href="https://github.com/nix-community/colmena">the development branch</a>.</p>
@@ -963,7 +956,7 @@ attribute set of unspecified value</p>
 <p><em>Default:</em></p>
 <pre><code class="language-nix">{ }
 </code></pre>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="command-line-options"><a class="header" href="#command-line-options">Command Line Options</a></h1>
 <!-- UNSTABLE_BEGIN -->
 <p>You are currently reading <strong>the unstable version</strong> of the Colmena Manual, built against the tip of <a href="https://github.com/nix-community/colmena">the development branch</a>.</p>
@@ -2085,7 +2078,7 @@ attribute set of unspecified value</p>
 <div class="hljs">NixOS deployment tool
 
 Colmena helps you deploy to multiple hosts running NixOS.
-For more details, read the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+For more details, read the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
 
 Note: You are using a pre-release version of Colmena, so the supported options may be different from
@@ -2127,7 +2120,7 @@ what's in the manual.
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -2303,7 +2296,7 @@ what's in the manual.
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -2398,7 +2391,7 @@ what's in the manual.
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -2550,7 +2543,7 @@ This subcommand behaves as if you invoked `apply` with the `build` goal.
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -2702,7 +2695,7 @@ This subcommand behaves as if you invoked `apply` with the pseudo `keys` goal.
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -2779,7 +2772,7 @@ node, you may write something like:
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -2871,7 +2864,7 @@ node, you may write something like:
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -2932,7 +2925,7 @@ node, you may write something like:
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -2996,7 +2989,7 @@ configurations are accessible under the `nodes` attribute set.
           directory for a file named "flake.nix" or "hive.nix". This behavior is disabled if
           --config/-f is given explicitly.
           
-          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.6&gt;.
+          For a sample configuration, check the manual at &lt;https://colmena.cli.rs/0.7&gt;.
 
   <span class="ansi1">-h</span>, <span class="ansi1">--help</span>
           Print help (see a summary with '-h')
@@ -3028,8 +3021,73 @@ configurations are accessible under the `nodes` attribute set.
 </div>
 </pre>
 
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="release-notes"><a class="header" href="#release-notes">Release Notes</a></h1>
+<h2 id="release-060-20261205"><a class="header" href="#release-060-20261205"><a href="https://github.com/nix-community/colmena/releases/tag/v0.6.0">Release 0.6.0</a> (2026/12/05)</a></h2>
+<p>A new Colmena release! This release mainly contains bug fixes and removes legacy code paths.
+We plan to stay on 0.6.x for a while, and we expect all upcoming changes to stay fully backward compatible.
+In the coming months, we plan to go through all open issues and PRs.
+If you have opened an issue or PR, please test the new release and check whether it still applies or needs a rebase.
+In the near future, we hope to bring nix-darwin support (<a href="https://github.com/nix-community/colmena/pull/319">#319</a>), automatic rollback on deployment failure (<a href="https://github.com/nix-community/colmena/issues/38">#38</a>), detached activation (<a href="https://github.com/nix-community/colmena/issues/343">#343</a>), better node/tag selectors (<a href="https://github.com/nix-community/colmena/issues/151">#151</a>), staged deployments (<a href="https://github.com/nix-community/colmena/issues/254">#254</a>, <a href="https://github.com/nix-community/colmena/issues/374">#374</a>), plain <code>nixosConfigurations</code> support (<a href="https://github.com/nix-community/colmena/issues/60">#60</a>) and more.</p>
+<p>We have dropped support for <code>x86_64-darwin</code> in this release (following nixpkgs 26.11).
+<a href="https://github.com/nix-community/colmena/releases/tag/v0.5.0">Colmena 0.5.0</a> is the last release with <code>x86_64-darwin</code> support and has been backported to nixpkgs 26.05.</p>
+<p>In the nixpkgs packaging of Colmena, we now directly expose <code>colmena.lib.makeHive</code> as <code>pkgs.colmena.makeHive</code> on master (<a href="https://github.com/NixOS/nixpkgs/pull/597178">NixOS/nixpkgs#597178</a>) and 26.11/26.05 (<a href="https://github.com/NixOS/nixpkgs/pull/597697">NixOS/nixpkgs#597697</a>, <a href="https://github.com/NixOS/nixpkgs/pull/597710">NixOS/nixpkgs#597710</a>).
+This requires <a href="https://nix.dev/manual/nix/latest/language/import-from-derivation">import from derivation</a>.
+The idea came from <a href="https://github.com/nix-community/colmena/issues/420">#420</a> by <a href="https://github.com/arunoruto">@arunoruto</a>.</p>
+<pre><code class="language-nix">{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  outputs = { nixpkgs, ... }: {
+    colmenaHive = nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive {
+      meta.nixpkgs = import nixpkgs { system = "x86_64-linux"; };
+      host-a = {
+        deployment.targetHost = "host-a.example.com";
+        boot.isContainer = true;
+      };
+    };
+  };
+}
+</code></pre>
+<p>The progress spinner now draws braille patterns by default.
+The idea came from <a href="https://github.com/nix-community/colmena/pull/146">#146</a> by <a href="https://github.com/AgathaSorceress">@AgathaSorceress</a>.
+To get the original clock emoji back, pass <code>--spinner emoji</code>, or <code>--spinner ascii</code> for plain ASCII.</p>
+<p><code>colmena repl</code> and <code>colmena eval --instantiate</code> now work on flake hives (<a href="https://github.com/nix-community/colmena/pull/408">#408</a>), and a missing <code>eval</code> file or a command run outside a hive reports an error instead of panicking (<a href="https://github.com/nix-community/colmena/pull/411">#411</a>).
+With the example above:</p>
+<pre><code class="language-console">$ colmena eval -E '{ nodes, ... }: builtins.mapAttrs (_: n: n.config.deployment.targetHost) nodes'
+{"host-a":"host-a.example.com"}
+$ colmena eval --instantiate -E '{ nodes, ... }: nodes.host-a.config.system.build.toplevel'
+/nix/store/5dsccavlaxv0qb4mjl8ipxi4girqlg4w-nixos-system-nixos-27.05pre-git.drv
+$ colmena repl
+...
+Added 3 variables.
+lib, nodes, pkgs
+nix-repl&gt; nodes.host-a.config.deployment.targetHost
+"host-a.example.com"
+</code></pre>
+<p>Legacy flake evaluation is now removed (<a href="https://github.com/nix-community/colmena/pull/409">#409</a>), all flake-based configurations must now expose <code>colmenaHive</code> in <code>outputs</code>.
+The old flags <code>--legacy-flake-eval</code> and <code>--experimental-flake-eval</code> are now rejected as unknown arguments.
+Same as the old migration guide, old <code>colmena</code> output attribute can be wrapped:</p>
+<pre><code class="language-nix">colmenaHive = nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive self.outputs.colmena;
+</code></pre>
+<ul>
+<li>treewide: drop x86_64-darwin support (<a href="https://github.com/nix-community/colmena/pull/391">#391</a>)</li>
+<li>treewide: clean up most of the nix files and drop flake-compat (<a href="https://github.com/nix-community/colmena/pull/390">#390</a>)</li>
+<li>various: drop unreachable code paths (<a href="https://github.com/nix-community/colmena/pull/394">#394</a>)</li>
+<li>hive/modules: bind name in assertionModule (<a href="https://github.com/nix-community/colmena/pull/395">#395</a>)</li>
+<li>deployment: return NoTargetHost for targets without a host (<a href="https://github.com/nix-community/colmena/pull/396">#396</a>)</li>
+<li>deployment: fix –eval-node-limit 0 in both evaluators (<a href="https://github.com/nix-community/colmena/pull/397">#397</a>)</li>
+<li>flake: bump inputs (<a href="https://github.com/nix-community/colmena/pull/399">#399</a>)</li>
+<li>cargo: bump deps (<a href="https://github.com/nix-community/colmena/pull/400">#400</a>)</li>
+<li>treewide: misc cleanup (<a href="https://github.com/nix-community/colmena/pull/402">#402</a>)</li>
+<li>ci: exclude dependabot from generated release notes (<a href="https://github.com/nix-community/colmena/pull/404">#404</a>)</li>
+<li>cli: default the log level to info (<a href="https://github.com/nix-community/colmena/pull/405">#405</a>)</li>
+<li>cli: error instead of panic (<a href="https://github.com/nix-community/colmena/pull/411">#411</a>)</li>
+<li>hive: fix repl/eval –instantiate on flake based configs (<a href="https://github.com/nix-community/colmena/pull/408">#408</a>)</li>
+<li>treewide: drop legacy flake eval (<a href="https://github.com/nix-community/colmena/pull/409">#409</a>)</li>
+<li>key_uploader: keep the old key when the key command fails (<a href="https://github.com/nix-community/colmena/pull/416">#416</a>)</li>
+<li>various: bump flake and cargo deps (<a href="https://github.com/nix-community/colmena/pull/428">#428</a>)</li>
+<li>hive: forward lib from nodeNixpkgs to evalConfig (<a href="https://github.com/nix-community/colmena/pull/313">#313</a>)</li>
+<li>cli: add <code>--spinner</code> and default to unicode (<a href="https://github.com/nix-community/colmena/pull/429">#429</a>)</li>
+</ul>
 <h2 id="release-050-20260922"><a class="header" href="#release-050-20260922"><a href="https://github.com/nix-community/colmena/releases/tag/v0.5.0">Release 0.5.0</a> (2026/09/22)</a></h2>
 <p>This is a long overdue release more than 3 years after 0.4.0!</p>
 <p>Colmena has moved from <code>zhaofengli/colmena</code> to <code>nix-community/colmena</code>
@@ -3102,7 +3160,7 @@ The current maintainers are
 <li>Post-activation keys are now uploaded after the reboot if <code>--reboot</code> is specified (<a href="https://github.com/nix-community/colmena/issues/113">#113</a>).</li>
 <li>Flake-enabled deployments now use the new SSH store protocol (<code>ssh-ng://</code>).</li>
 </ul>
-<h2 id="release-032-20220929"><a class="header" href="#release-032-20220929"><a href="https://github.com/nix-community/colmena/releases/tag/v0.3.1">Release 0.3.2</a> (2022/09/29)</a></h2>
+<h2 id="release-032-20220929"><a class="header" href="#release-032-20220929"><a href="https://github.com/nix-community/colmena/releases/tag/v0.3.2">Release 0.3.2</a> (2022/09/29)</a></h2>
 <ul>
 <li>Fixed: <a href="https://colmena.cli.rs/0.3/features/keys.html#key-services">Key services</a> were using the deprecated <code>inotifyTools</code> alias removed from <code>nixos-unstable</code> (<a href="https://github.com/NixOS/nixpkgs/pull/192681">NixOS/nixpkgs#192681</a>).</li>
 </ul>
@@ -3140,7 +3198,7 @@ The current maintainers are
 <li>Parallelism</li>
 </ul>
 <p>We now have a User Manual at https://colmena.cli.rs/0.2 containing tutorials, sample configurations as well as a complete listing of supported deployment options.</p>
-<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+<div style="break-before: page; page-break-before: always;"></div><!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="contributing"><a class="header" href="#contributing">Contributing</a></h1>
 <p>Contributions are welcome!</p>
 <h2 id="code"><a class="header" href="#code">Code</a></h2>

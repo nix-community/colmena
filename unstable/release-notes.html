@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-deb98730.js";
+            window.path_to_searchindex_js = "searchindex-fc04f720.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-443ab3a5.js"></script>
@@ -180,8 +180,73 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <!-- Generated from version 0.6.0-pre (apiVersion=0.6, unstable=True) -->
+                        <!-- Generated from version 0.7.0-pre (apiVersion=0.7, unstable=True) -->
 <h1 id="release-notes"><a class="header" href="#release-notes">Release Notes</a></h1>
+<h2 id="release-060-20261205"><a class="header" href="#release-060-20261205"><a href="https://github.com/nix-community/colmena/releases/tag/v0.6.0">Release 0.6.0</a> (2026/12/05)</a></h2>
+<p>A new Colmena release! This release mainly contains bug fixes and removes legacy code paths.
+We plan to stay on 0.6.x for a while, and we expect all upcoming changes to stay fully backward compatible.
+In the coming months, we plan to go through all open issues and PRs.
+If you have opened an issue or PR, please test the new release and check whether it still applies or needs a rebase.
+In the near future, we hope to bring nix-darwin support (<a href="https://github.com/nix-community/colmena/pull/319">#319</a>), automatic rollback on deployment failure (<a href="https://github.com/nix-community/colmena/issues/38">#38</a>), detached activation (<a href="https://github.com/nix-community/colmena/issues/343">#343</a>), better node/tag selectors (<a href="https://github.com/nix-community/colmena/issues/151">#151</a>), staged deployments (<a href="https://github.com/nix-community/colmena/issues/254">#254</a>, <a href="https://github.com/nix-community/colmena/issues/374">#374</a>), plain <code>nixosConfigurations</code> support (<a href="https://github.com/nix-community/colmena/issues/60">#60</a>) and more.</p>
+<p>We have dropped support for <code>x86_64-darwin</code> in this release (following nixpkgs 26.11).
+<a href="https://github.com/nix-community/colmena/releases/tag/v0.5.0">Colmena 0.5.0</a> is the last release with <code>x86_64-darwin</code> support and has been backported to nixpkgs 26.05.</p>
+<p>In the nixpkgs packaging of Colmena, we now directly expose <code>colmena.lib.makeHive</code> as <code>pkgs.colmena.makeHive</code> on master (<a href="https://github.com/NixOS/nixpkgs/pull/597178">NixOS/nixpkgs#597178</a>) and 26.11/26.05 (<a href="https://github.com/NixOS/nixpkgs/pull/597697">NixOS/nixpkgs#597697</a>, <a href="https://github.com/NixOS/nixpkgs/pull/597710">NixOS/nixpkgs#597710</a>).
+This requires <a href="https://nix.dev/manual/nix/latest/language/import-from-derivation">import from derivation</a>.
+The idea came from <a href="https://github.com/nix-community/colmena/issues/420">#420</a> by <a href="https://github.com/arunoruto">@arunoruto</a>.</p>
+<pre><code class="language-nix">{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  outputs = { nixpkgs, ... }: {
+    colmenaHive = nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive {
+      meta.nixpkgs = import nixpkgs { system = "x86_64-linux"; };
+      host-a = {
+        deployment.targetHost = "host-a.example.com";
+        boot.isContainer = true;
+      };
+    };
+  };
+}
+</code></pre>
+<p>The progress spinner now draws braille patterns by default.
+The idea came from <a href="https://github.com/nix-community/colmena/pull/146">#146</a> by <a href="https://github.com/AgathaSorceress">@AgathaSorceress</a>.
+To get the original clock emoji back, pass <code>--spinner emoji</code>, or <code>--spinner ascii</code> for plain ASCII.</p>
+<p><code>colmena repl</code> and <code>colmena eval --instantiate</code> now work on flake hives (<a href="https://github.com/nix-community/colmena/pull/408">#408</a>), and a missing <code>eval</code> file or a command run outside a hive reports an error instead of panicking (<a href="https://github.com/nix-community/colmena/pull/411">#411</a>).
+With the example above:</p>
+<pre><code class="language-console">$ colmena eval -E '{ nodes, ... }: builtins.mapAttrs (_: n: n.config.deployment.targetHost) nodes'
+{"host-a":"host-a.example.com"}
+$ colmena eval --instantiate -E '{ nodes, ... }: nodes.host-a.config.system.build.toplevel'
+/nix/store/5dsccavlaxv0qb4mjl8ipxi4girqlg4w-nixos-system-nixos-27.05pre-git.drv
+$ colmena repl
+...
+Added 3 variables.
+lib, nodes, pkgs
+nix-repl&gt; nodes.host-a.config.deployment.targetHost
+"host-a.example.com"
+</code></pre>
+<p>Legacy flake evaluation is now removed (<a href="https://github.com/nix-community/colmena/pull/409">#409</a>), all flake-based configurations must now expose <code>colmenaHive</code> in <code>outputs</code>.
+The old flags <code>--legacy-flake-eval</code> and <code>--experimental-flake-eval</code> are now rejected as unknown arguments.
+Same as the old migration guide, old <code>colmena</code> output attribute can be wrapped:</p>
+<pre><code class="language-nix">colmenaHive = nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive self.outputs.colmena;
+</code></pre>
+<ul>
+<li>treewide: drop x86_64-darwin support (<a href="https://github.com/nix-community/colmena/pull/391">#391</a>)</li>
+<li>treewide: clean up most of the nix files and drop flake-compat (<a href="https://github.com/nix-community/colmena/pull/390">#390</a>)</li>
+<li>various: drop unreachable code paths (<a href="https://github.com/nix-community/colmena/pull/394">#394</a>)</li>
+<li>hive/modules: bind name in assertionModule (<a href="https://github.com/nix-community/colmena/pull/395">#395</a>)</li>
+<li>deployment: return NoTargetHost for targets without a host (<a href="https://github.com/nix-community/colmena/pull/396">#396</a>)</li>
+<li>deployment: fix –eval-node-limit 0 in both evaluators (<a href="https://github.com/nix-community/colmena/pull/397">#397</a>)</li>
+<li>flake: bump inputs (<a href="https://github.com/nix-community/colmena/pull/399">#399</a>)</li>
+<li>cargo: bump deps (<a href="https://github.com/nix-community/colmena/pull/400">#400</a>)</li>
+<li>treewide: misc cleanup (<a href="https://github.com/nix-community/colmena/pull/402">#402</a>)</li>
+<li>ci: exclude dependabot from generated release notes (<a href="https://github.com/nix-community/colmena/pull/404">#404</a>)</li>
+<li>cli: default the log level to info (<a href="https://github.com/nix-community/colmena/pull/405">#405</a>)</li>
+<li>cli: error instead of panic (<a href="https://github.com/nix-community/colmena/pull/411">#411</a>)</li>
+<li>hive: fix repl/eval –instantiate on flake based configs (<a href="https://github.com/nix-community/colmena/pull/408">#408</a>)</li>
+<li>treewide: drop legacy flake eval (<a href="https://github.com/nix-community/colmena/pull/409">#409</a>)</li>
+<li>key_uploader: keep the old key when the key command fails (<a href="https://github.com/nix-community/colmena/pull/416">#416</a>)</li>
+<li>various: bump flake and cargo deps (<a href="https://github.com/nix-community/colmena/pull/428">#428</a>)</li>
+<li>hive: forward lib from nodeNixpkgs to evalConfig (<a href="https://github.com/nix-community/colmena/pull/313">#313</a>)</li>
+<li>cli: add <code>--spinner</code> and default to unicode (<a href="https://github.com/nix-community/colmena/pull/429">#429</a>)</li>
+</ul>
 <h2 id="release-050-20260922"><a class="header" href="#release-050-20260922"><a href="https://github.com/nix-community/colmena/releases/tag/v0.5.0">Release 0.5.0</a> (2026/09/22)</a></h2>
 <p>This is a long overdue release more than 3 years after 0.4.0!</p>
 <p>Colmena has moved from <code>zhaofengli/colmena</code> to <code>nix-community/colmena</code>
@@ -254,7 +319,7 @@ The current maintainers are
 <li>Post-activation keys are now uploaded after the reboot if <code>--reboot</code> is specified (<a href="https://github.com/nix-community/colmena/issues/113">#113</a>).</li>
 <li>Flake-enabled deployments now use the new SSH store protocol (<code>ssh-ng://</code>).</li>
 </ul>
-<h2 id="release-032-20220929"><a class="header" href="#release-032-20220929"><a href="https://github.com/nix-community/colmena/releases/tag/v0.3.1">Release 0.3.2</a> (2022/09/29)</a></h2>
+<h2 id="release-032-20220929"><a class="header" href="#release-032-20220929"><a href="https://github.com/nix-community/colmena/releases/tag/v0.3.2">Release 0.3.2</a> (2022/09/29)</a></h2>
 <ul>
 <li>Fixed: <a href="https://colmena.cli.rs/0.3/features/keys.html#key-services">Key services</a> were using the deprecated <code>inotifyTools</code> alias removed from <code>nixos-unstable</code> (<a href="https://github.com/NixOS/nixpkgs/pull/192681">NixOS/nixpkgs#192681</a>).</li>
 </ul>
