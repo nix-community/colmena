@@ -8,8 +8,6 @@
 Colmena is a simple, stateless [NixOS](https://nixos.org) deployment tool modeled after [NixOps](https://github.com/NixOS/nixops) and [morph](https://github.com/DBCDK/morph), written in Rust.
 It's a thin wrapper over Nix commands like `nix-instantiate` and `nix-copy-closure`, and supports parallel deployment.
 
-Now with 100% more flakes! See *Tutorial with Flakes* below.
-
 <pre>
 $ <b>colmena apply --on @tag-a</b>
 [INFO ] Enumerating nodes...
@@ -26,12 +24,16 @@ $ <b>colmena apply --on @tag-a</b>
 
 ## Installation
 
-`colmena` is included in Nixpkgs beginning with 21.11.
-
 Use the following command to enter a shell environment with the `colmena` command:
 
 ```bash
 nix-shell -p colmena
+```
+
+Or:
+
+```bash
+nix shell nixpkgs#colmena
 ```
 
 ### Unstable Version
@@ -150,18 +152,13 @@ Run `colmena build` in the same directory to build the configuration, or do `col
 
 ## Tutorial with Flakes
 
-To use with Nix Flakes, create `outputs.colmenaHive` in your `flake.nix`.
-
-Here is a short example:
+To use with Nix Flakes, create `outputs.colmenaHive` in your `flake.nix` and invoke with the `pkgs.colmena.makeHive` helper function:
 
 ```nix
 {
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    colmena.url = "github:nix-community/colmena";
-  };
-  outputs = { nixpkgs, colmena, ... }: {
-    colmenaHive = colmena.lib.makeHive {
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  outputs = { self, nixpkgs, ... }: {
+    colmenaHive = nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive {
       meta = {
         nixpkgs = import nixpkgs {
           system = "x86_64-linux";
@@ -183,6 +180,33 @@ Here is a short example:
         boot.isContainer = true;
         time.timeZone = "America/Los_Angeles";
       };
+    };
+
+    # Hive nodes can be re-exposed as NixOS configurations
+    nixosConfigurations = nixpkgs.lib.filterAttrs (_: v: v.class == "nixos") self.colmenaHive.nodes;
+  };
+}
+```
+
+The `nixosConfigurations` output exposes the hive's NixOS nodes as regular NixOS configurations in case `nixos-rebuild --flake` is needed (or another deployment system reads from `outputs.nixosConfigurations`).
+
+The helper function `pkgs.colmena.makeHive` is only used for evaluation, i.e. it doesn't matter which system's package set it's invoked from.
+Each node's system comes from `meta.nixpkgs` or `meta.nodeNixpkgs`, therefore `nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive` will also works for `aarch64-linux` nodes or any other platforms.
+
+Note that `pkgs.colmena.makeHive` imports the Nix code required for evaluation from the Colmena source pinned in the nixpkgs package definition, thus [import from derivation (IFD)](https://nix.dev/manual/nix/latest/language/import-from-derivation) is required.
+Nix allows IFD unless `allow-import-from-derivation` is set to `false` manually.
+
+If you want to follow the latest development, add Colmena to flake `inputs` and use `colmena.lib.makeHive` instead:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    colmena.url = "github:nix-community/colmena";
+  };
+  outputs = { nixpkgs, colmena, ... }: {
+    colmenaHive = colmena.lib.makeHive {
+      # Same as above
     };
   };
 }
