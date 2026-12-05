@@ -13,6 +13,7 @@ use crate::{
     command::{self, apply::DeployOpts},
     error::{ColmenaError, ColmenaResult},
     nix::{Hive, HivePath, NixFlags},
+    progress::spinner::{self, SpinnerStyle},
 };
 
 /// Base URL of the manual, without the trailing slash.
@@ -156,6 +157,17 @@ struct Opts {
     )]
     color: ColorWhen,
 
+    /// Style of the progress spinner
+    #[arg(
+        long,
+        value_name = "STYLE",
+        value_enum,
+        default_value_t,
+        global = true,
+        display_order = HELP_ORDER_LOW,
+    )]
+    spinner: SpinnerStyle,
+
     #[command(subcommand)]
     command: Command,
 }
@@ -279,6 +291,7 @@ pub async fn run() {
     let opts = Opts::parse();
 
     set_color_pref(&opts.color);
+    spinner::set_style(opts.spinner);
     init_logging();
 
     if let Command::GenCompletions { shell } = opts.command {
