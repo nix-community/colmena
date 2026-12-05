@@ -91,33 +91,6 @@ To build and deploy to all nodes:
 colmena apply
 ```
 
-## Migrating to Direct Flake Evaluation
-
-> error: flake 'git+file:///path/to/flake' does not provide attribute 'packages.x86_64-linux.colmenaHive', 'legacyPackages.x86_64-linux.colmenaHive' or 'colmenaHive'
-
-Colmena now uses `nix eval` to evaluate flakes.
-Your flake needs to depend on Colmena itself as an input and expose a new output called `colmenaHive`:
-
-```diff
- {
-   inputs = {
-+    # ADDED: Colmena input
-+    colmena.url = "github:nix-community/colmena";
-
-     # ... Rest of configuration ...
-   };
-   outputs = { self, colmena, ... }: {
-+    # ADDED: New colmenaHive output
-+    colmenaHive = colmena.lib.makeHive self.outputs.colmena;
-
-     # Your existing colmena output
-     colmena = {
-       # ... Rest of configuration ...
-     };
-   };
- }
-```
-
 ## Next Steps
 
 - Head to the [Features](../features/index.md) section to see what else Colmena can do.

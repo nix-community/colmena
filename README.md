@@ -191,33 +191,6 @@ Here is a short example:
 The full set of options can be found in [the manual](https://colmena.cli.rs/unstable/reference).
 Run `colmena build` in the same directory to build the configuration, or do `colmena apply` to build and deploy it to all nodes.
 
-### Migrating to Direct Flake Evaluation
-
-> error: flake 'git+file:///path/to/flake' does not provide attribute 'packages.x86_64-linux.colmenaHive', 'legacyPackages.x86_64-linux.colmenaHive' or 'colmenaHive'
-
-Colmena now uses `nix eval` to evaluate flakes.
-Your flake needs to depend on Colmena itself as an input and expose a new output called `colmenaHive`:
-
-```diff
- {
-   inputs = {
-+    # ADDED: Colmena input
-+    colmena.url = "github:nix-community/colmena";
-
-     # ... Rest of configuration ...
-   };
-   outputs = { self, colmena, ... }: {
-+    # ADDED: New colmenaHive output
-+    colmenaHive = colmena.lib.makeHive self.outputs.colmena;
-
-     # Your existing colmena output
-     colmena = {
-       # ... Rest of configuration ...
-     };
-   };
- }
-```
-
 ## Manual
 
 Read [the Colmena Manual](https://colmena.cli.rs).
