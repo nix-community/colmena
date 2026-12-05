@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "colmena";
-  version = "0.6.0-pre";
+  version = "0.6.0";
 
   __structuredAttrs = true;
 
