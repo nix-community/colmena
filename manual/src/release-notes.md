@@ -1,6 +1,6 @@
 # Release Notes
 
-## [Release 0.6.0](https://github.com/nix-community/colmena/releases/tag/v0.6.0) (unreleased)
+## [Release 0.6.0](https://github.com/nix-community/colmena/releases/tag/v0.6.0) (2026/12/05)
 
 A new Colmena release! This release mainly contains bug fixes and removes legacy code paths.
 We plan to stay on 0.6.x for a while, and we expect all upcoming changes to stay fully backward compatible.

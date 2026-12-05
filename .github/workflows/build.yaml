@@ -1,0 +1,92 @@
+name: Build
+on:
+  pull_request:
+  push:
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - label: x86_64-linux
+            image: ubuntu-latest
+          - label: aarch64-linux
+            image: ubuntu-26.04-arm
+          - label: aarch64-darwin
+            image: macos-latest
+
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install Nix
+        uses: nixos/nix-installer-action@v1.1.0
+
+      - name: Enable Binary Cache
+        uses: cachix/cachix-action@v18.0.0
+        with:
+          name: colmena
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+
+      - name: Build Colmena
+        run: nix build -L
+
+      - name: Build manual
+        run: nix build .#manual -L
+
+  nix-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      checks: ${{ steps.set-matrix.outputs.checks }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install Nix
+        uses: nixos/nix-installer-action@v1.1.0
+
+      - name: Enable Binary Cache
+        uses: cachix/cachix-action@v18.0.0
+        with:
+          name: colmena
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+
+      - id: set-matrix
+        name: Generate Nix Matrix
+        run: |
+          set -Eeu
+          checks="$(nix eval --json .#checks.x86_64-linux --apply builtins.attrNames)"
+          echo "checks=$checks" >> "$GITHUB_OUTPUT"
+
+  nix-matrix-job:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    needs:
+      - build
+      - nix-matrix
+    strategy:
+      fail-fast: false
+      matrix:
+        check: ${{ fromJSON(needs.nix-matrix.outputs.checks) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Reclaim
+        uses: wimpysworld/nothing-but-nix@v12
+
+      - name: Install Nix
+        uses: nixos/nix-installer-action@v1.1.0
+        with:
+          extra-conf: |
+            accept-flake-config = true
+            build-dir = /nix/build
+
+      - name: Enable Binary Cache
+        uses: cachix/cachix-action@v18.0.0
+        with:
+          name: colmena
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+
+      - name: Build checks.x86_64-linux.${{ matrix.check }}
+        run: nix build --no-link --print-out-paths -L ".#checks.x86_64-linux.\"$CHECK\""
+        env:
+          CHECK: ${{ matrix.check }}

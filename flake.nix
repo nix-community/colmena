@@ -5,8 +5,6 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     stable.url = "github:nixos/nixpkgs/release-26.11";
     systems.url = "github:nix-systems/triplet";
-    nix-github-actions.url = "github:nix-community/nix-github-actions";
-    nix-github-actions.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -15,8 +13,6 @@
       nixpkgs,
       stable,
       systems,
-      nix-github-actions,
-      ...
     }:
     let
       eachSystem = nixpkgs.lib.genAttrs (import systems);
@@ -155,12 +151,6 @@
           inherit rawHive colmenaOptions colmenaModules;
           hermetic = true;
         };
-
-      githubActions = nix-github-actions.lib.mkGithubMatrix {
-        checks = {
-          inherit (self.checks) x86_64-linux;
-        };
-      };
     };
 
   nixConfig = {
