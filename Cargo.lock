@@ -210,7 +210,7 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
 name = "colmena"
-version = "0.6.0"
+version = "0.7.0-pre"
 dependencies = [
  "async-stream",
  "async-trait",
