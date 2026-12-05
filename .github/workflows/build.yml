@@ -55,7 +55,7 @@ jobs:
   nix-matrix:
     runs-on: ubuntu-latest
     outputs:
-      matrix: ${{ steps.set-matrix.outputs.matrix }}
+      checks: ${{ steps.set-matrix.outputs.checks }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -73,17 +73,18 @@ jobs:
         name: Generate Nix Matrix
         run: |
           set -Eeu
-          matrix="$(nix eval --json '.#githubActions.matrix')"
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          checks="$(nix eval --json .#checks.x86_64-linux --apply builtins.attrNames)"
+          echo "checks=$checks" >> "$GITHUB_OUTPUT"
 
   nix-matrix-job:
-    name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-24.04
     needs:
       - build
       - nix-matrix
     strategy:
-      matrix: ${{ fromJSON(needs.nix-matrix.outputs.matrix) }}
+      matrix:
+        check: ${{ fromJSON(needs.nix-matrix.outputs.checks) }}
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -104,6 +105,7 @@ jobs:
           name: colmena
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
 
-      - name: Build ${{ matrix.attr }}
-        run: |
-          nix build --no-link --print-out-paths -L '.#${{ matrix.attr }}'
+      - name: Build checks.x86_64-linux.${{ matrix.check }}
+        run: nix build --no-link --print-out-paths -L ".#checks.x86_64-linux.\"$CHECK\""
+        env:
+          CHECK: ${{ matrix.check }}
