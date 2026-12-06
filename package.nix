@@ -18,9 +18,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     fileset = lib.fileset.difference ./. (
       lib.fileset.unions [
         ./.github
-        ./default.nix
         ./integration-tests
         ./manual
+        ./package.nix
       ]
     );
   };
