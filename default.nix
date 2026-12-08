@@ -1,28 +1,38 @@
 {
-  lib,
-  stdenv,
-  rustPlatform,
-  installShellFiles,
-  versionCheckHook,
-  nix-eval-jobs,
+  pkgs ?
+    let
+      nixpkgs = (builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.nixpkgs.locked;
+    in
+    import (fetchTarball {
+      url = "https://github.com/${nixpkgs.owner}/${nixpkgs.repo}/archive/${nixpkgs.rev}.tar.gz";
+      sha256 = nixpkgs.narHash;
+    }) { },
+  lib ? pkgs.lib,
+  stdenv ? pkgs.stdenv,
+  rustPlatform ? pkgs.rustPlatform,
+  installShellFiles ? pkgs.installShellFiles,
+  versionCheckHook ? pkgs.versionCheckHook,
+  nix-eval-jobs ? pkgs.nix-eval-jobs,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "colmena";
-  version = "0.7.0-pre";
+  version = (lib.importTOML ./Cargo.toml).package.version;
 
   __structuredAttrs = true;
 
   src = lib.fileset.toSource {
     root = ./.;
-    fileset = lib.fileset.difference ./. (
-      lib.fileset.unions [
-        ./.github
-        ./default.nix
-        ./integration-tests
-        ./manual
-      ]
-    );
+    fileset =
+      lib.fileset.difference (if builtins.pathExists ./.git then lib.fileset.gitTracked ./. else ./.)
+        (
+          lib.fileset.unions [
+            ./.github
+            ./default.nix
+            ./integration-tests
+            ./manual
+          ]
+        );
   };
 
   cargoLock.lockFile = ./Cargo.lock;
