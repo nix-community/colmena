@@ -2,8 +2,6 @@
 
 use clap::ValueEnum;
 
-use crate::nix::CopyOptions;
-
 /// Options for a deployment.
 #[derive(Clone, Debug)]
 pub struct Options {
@@ -83,14 +81,6 @@ impl Options {
 
     pub fn set_evaluator(&mut self, evaluator: EvaluatorType) {
         self.evaluator = evaluator;
-    }
-
-    pub fn to_copy_options(&self) -> CopyOptions {
-        let options = CopyOptions::default();
-
-        options
-            .use_substitutes(self.substituters_push)
-            .gzip(self.gzip)
     }
 }
 

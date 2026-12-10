@@ -76,6 +76,9 @@ pub struct NodeConfig {
     #[serde(rename = "keepResult")]
     keep_result: bool,
 
+    #[serde(rename = "noSubstitute")]
+    no_substitute: bool,
+
     tags: Vec<String>,
 
     #[serde(rename = "replaceUnknownProfiles")]

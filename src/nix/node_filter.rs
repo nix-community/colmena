@@ -244,6 +244,7 @@ mod tests {
             allow_local_deployment: false,
             build_on_target: false,
             keep_result: false,
+            no_substitute: false,
             replace_unknown_profiles: false,
             privilege_escalation_command: vec![],
             extra_ssh_options: vec![],

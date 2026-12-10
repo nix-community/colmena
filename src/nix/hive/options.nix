@@ -194,6 +194,19 @@ rec {
             type = types.bool;
             default = false;
           };
+          noSubstitute = lib.mkOption {
+            description = ''
+              Do not use substitutes
+
+              Disables the use of substituters when copying closures to the
+              remote host.
+
+              You can temporarily disable substitutes for all nodes by passing
+              `--no-substitute` on the command line.
+            '';
+            type = types.bool;
+            default = false;
+          };
           tags = lib.mkOption {
             description = ''
               A list of tags for the node.

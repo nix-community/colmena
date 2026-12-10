@@ -524,7 +524,6 @@ impl Deployment {
         // Push closure to remote
         let push_job = parent.create_job(JobType::Push, nodes.clone())?;
         let push_profile = profile.clone();
-        let arc_self = self.clone();
         let target = push_job
             .run(|job| async move {
                 let host = target.host.as_mut().ok_or(ColmenaError::NoTargetHost)?;
@@ -532,7 +531,11 @@ impl Deployment {
                 host.copy_closure(
                     push_profile.as_store_path(),
                     CopyDirection::ToRemote,
-                    arc_self.options.to_copy_options(),
+                    CopyOptions::default()
+                        .use_substitutes(
+                            self.options.substituters_push && !target.config.no_substitute,
+                        )
+                        .gzip(self.options.gzip),
                 )
                 .await?;
 
