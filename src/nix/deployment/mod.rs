@@ -251,6 +251,10 @@ impl Deployment {
                                 target.config.set_build_on_target(force_build_on_target);
                             }
 
+                            if let Some(create_gc_roots) = self.options.create_gc_roots {
+                                target.config.set_keep_result(create_gc_roots);
+                            }
+
                             let job_handle = job.clone();
                             let arc_self = self.clone();
                             futures.push(tokio::spawn(async move {
@@ -353,6 +357,10 @@ impl Deployment {
 
             if let Some(force_build_on_target) = self.options.force_build_on_target {
                 target.config.set_build_on_target(force_build_on_target);
+            }
+
+            if let Some(create_gc_roots) = self.options.create_gc_roots {
+                target.config.set_keep_result(create_gc_roots);
             }
 
             let job_handle = parent.clone();
@@ -490,7 +498,7 @@ impl Deployment {
 
         // Create GC root
         let profile_r = profile.clone();
-        let mut target = if self.options.create_gc_roots {
+        let mut target = if target.config.keep_result() {
             let job = parent.create_job(JobType::CreateGcRoots, nodes.clone())?;
             let arc_self = self.clone();
             job.run_waiting(|job| async move {

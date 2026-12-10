@@ -178,6 +178,22 @@ rec {
             type = types.bool;
             default = false;
           };
+          keepResult = lib.mkOption {
+            description = ''
+              Create GC roots for built profiles.
+
+              The built system profiles will be added as GC roots so that they
+              will not be removed by the garbage collector. The links will be
+              created under `.gcroots` in the directory the Hive configuration
+              is located.
+
+              You can temporarily override per-node settings by passing
+              `--keep-result` (enable for all nodes) or `--no-keep-result`
+              (disable for all nodes) on the command line.
+            '';
+            type = types.bool;
+            default = false;
+          };
           tags = lib.mkOption {
             description = ''
               A list of tags for the node.

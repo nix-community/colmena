@@ -73,6 +73,9 @@ pub struct NodeConfig {
     #[serde(rename = "buildOnTarget")]
     build_on_target: bool,
 
+    #[serde(rename = "keepResult")]
+    keep_result: bool,
+
     tags: Vec<String>,
 
     #[serde(rename = "replaceUnknownProfiles")]
@@ -175,6 +178,13 @@ impl NodeConfig {
     }
     pub fn set_build_on_target(&mut self, enable: bool) {
         self.build_on_target = enable;
+    }
+
+    pub fn keep_result(&self) -> bool {
+        self.keep_result
+    }
+    pub fn set_keep_result(&mut self, enable: bool) {
+        self.keep_result = enable;
     }
 
     pub fn to_ssh_host(&self, nix_flags: NixFlags) -> Option<Ssh> {
