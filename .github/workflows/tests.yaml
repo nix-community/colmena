@@ -12,7 +12,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install Nix
-        uses: nixos/nix-installer-action@v1.1.0
+        uses: nixos/nix-installer-action@v1.1.1
 
       - name: Enable Binary Cache
         uses: cachix/cachix-action@v18.0.0

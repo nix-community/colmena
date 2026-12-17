@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Install Nix
-        uses: nixos/nix-installer-action@v1.1.0
+        uses: nixos/nix-installer-action@v1.1.1
 
       - name: Enable binary cache
         uses: cachix/cachix-action@v18.0.0

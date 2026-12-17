@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Install Nix
-        uses: nixos/nix-installer-action@v1.1.0
+        uses: nixos/nix-installer-action@v1.1.1
 
       - name: Enable Binary Cache
         uses: cachix/cachix-action@v18.0.0
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Install Nix
-        uses: nixos/nix-installer-action@v1.1.0
+        uses: nixos/nix-installer-action@v1.1.1
 
       - name: Enable Binary Cache
         uses: cachix/cachix-action@v18.0.0
@@ -74,7 +74,7 @@ jobs:
         uses: wimpysworld/nothing-but-nix@v12
 
       - name: Install Nix
-        uses: nixos/nix-installer-action@v1.1.0
+        uses: nixos/nix-installer-action@v1.1.1
         with:
           extra-conf: |
             accept-flake-config = true
