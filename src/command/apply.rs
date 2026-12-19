@@ -39,6 +39,9 @@ pub struct DeployOpts {
     #[arg(long)]
     keep_result: bool,
 
+    #[arg(long, hide = true)]
+    no_keep_result: bool,
+
     /// Be verbose
     ///
     /// Deactivates the progress spinner and prints every line of output.
@@ -140,6 +143,7 @@ pub async fn run(hive: Hive, opts: Opts) -> Result<(), ColmenaError> {
                 eval_node_limit,
                 parallel,
                 keep_result,
+                no_keep_result,
                 verbose,
                 no_keys,
                 reboot,
@@ -188,7 +192,9 @@ pub async fn run(hive: Hive, opts: Opts) -> Result<(), ColmenaError> {
         options.set_force_replace_unknown_profiles(force_replace_unknown_profiles);
         options.set_evaluator(evaluator);
 
-        if keep_result {
+        if no_keep_result {
+            options.set_create_gc_roots(false);
+        } else if keep_result {
             options.set_create_gc_roots(true);
         }
 
