@@ -26,7 +26,7 @@
           pkgs = nixpkgs.legacyPackages.${system};
         in
         rec {
-          colmena = pkgs.callPackage ./default.nix { };
+          colmena = pkgs.callPackage ./package.nix { };
           default = colmena;
 
           # Full user manual
