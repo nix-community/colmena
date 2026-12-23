@@ -71,10 +71,17 @@ impl NodeFilter {
                     return Err(ColmenaError::EmptyFilterRule);
                 }
 
+                let parse_glob = |glob: &str| {
+                    GlobPattern::new(glob).map_err(|error| ColmenaError::InvalidFilterRule {
+                        rule: pattern.to_string(),
+                        error,
+                    })
+                };
+
                 if let Some(tag_pattern) = pattern.strip_prefix('@') {
-                    Ok(Rule::MatchTag(GlobPattern::new(tag_pattern).unwrap()))
+                    Ok(Rule::MatchTag(parse_glob(tag_pattern)?))
                 } else {
-                    Ok(Rule::MatchName(GlobPattern::new(pattern).unwrap()))
+                    Ok(Rule::MatchName(parse_glob(pattern)?))
                 }
             })
             .collect::<Vec<ColmenaResult<Rule>>>();
@@ -188,6 +195,25 @@ mod tests {
         assert!(NodeFilter::new(",").is_err());
         assert!(NodeFilter::new("a,,b").is_err());
         assert!(NodeFilter::new("a,b,c,").is_err());
+    }
+
+    #[test]
+    fn test_invalid_filter_rule() {
+        for filter in ["web-[12", "@web-[12", "a,***", "@a,b**"] {
+            assert!(
+                matches!(
+                    NodeFilter::new(filter),
+                    Err(ColmenaError::InvalidFilterRule { .. })
+                ),
+                "{filter}"
+            );
+        }
+
+        assert_eq!(
+            "Invalid filter rule \"@web-[12\": Pattern syntax error near position 4: \
+             invalid range pattern",
+            NodeFilter::new("db, @web-[12").unwrap_err().to_string(),
+        );
     }
 
     #[test]

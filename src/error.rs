@@ -65,6 +65,12 @@ pub enum ColmenaError {
     #[snafu(display("Filter rule cannot be empty"))]
     EmptyFilterRule,
 
+    #[snafu(display("Invalid filter rule \"{}\": {}", rule, error))]
+    InvalidFilterRule {
+        rule: String,
+        error: glob::PatternError,
+    },
+
     #[snafu(display("Unknown error: {}", message))]
     Unknown { message: String },
 
